@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuel de soins du Domaine Papillon</title>
+<meta name="description" content="Démarches de soin pour la brigade des pourfendeurs : évaluer, stabiliser, ramener au Domaine Papillon, ausculter, soigner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f2f8;--paper:#fdfafd;--ink:#2b2134;--muted:#6d5f78;
+    --lilac:#8a6bb3;--wisteria:#b8a1d9;--pale:#e9def3;--deep:#452c62;
+    --green:#4f8a63;--orange:#c27a2c;--red:#a3364a;--line:#ddd0e8;
+    --field:#5a4a3a;--fieldbg:#f6f0e8;--fieldline:#e3d5c2;
+    --radius:14px;
+    --shadow:0 2px 6px rgba(69,44,98,.06),0 12px 32px rgba(69,44,98,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background-color:var(--bg);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%238a6bb3' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M28 0v97M0 16.2l56 32.3M0 48.5l56-32.3M0 48.5l56 32.3M0 80.8l56-32.3M28 0L0 48.5L28 97L56 48.5Z'/%3E%3C/g%3E%3C/svg%3E");
+    line-height:1.65;font-size:17px;
+  }
+  h1,h2,h3{font-family:"Shippori Mincho",serif;color:var(--deep);line-height:1.25}
+  a{color:inherit}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#4a2f68 0%,#6b4b93 55%,#9b7fc4 100%);color:#fff;padding:88px 24px 120px;text-align:center}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--bg);clip-path:ellipse(75% 100% at 50% 100%)}
+  .wisteria{position:absolute;top:0;width:220px;opacity:.55;pointer-events:none}
+  .wisteria.left{left:-20px}.wisteria.right{right:-20px;transform:scaleX(-1)}
+  .hero .kicker{letter-spacing:.35em;text-transform:uppercase;font-size:.78rem;opacity:.85}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,5.5vw,3.6rem);font-weight:800;margin:14px 0 10px}
+  .hero .sub{max-width:640px;margin:0 auto;opacity:.92;font-size:1.08rem}
+  .butterfly{position:absolute;width:42px;opacity:.85;animation:float 7s ease-in-out infinite}
+  .b1{top:26%;left:14%}.b2{top:62%;right:16%;width:30px;animation-delay:-2.5s}.b3{top:18%;right:28%;width:22px;animation-delay:-4.5s;opacity:.6}
+  @keyframes float{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(10px,-14px) rotate(6deg)}}
+  @media (prefers-reduced-motion:reduce){.butterfly{animation:none}}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .layout{display:grid;grid-template-columns:230px 1fr;gap:44px;align-items:start}
+  @media (max-width:980px){.layout{grid-template-columns:1fr}.sidebar{display:none}}
+
+  /* INTRO */
+  .intro{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:40px clamp(22px,4vw,48px);margin-top:-60px;position:relative;z-index:2}
+  .intro h2{font-size:1.75rem;margin-bottom:14px}
+  .intro h2.sec{font-size:1.4rem;margin:36px 0 6px}
+  .intro p{margin-bottom:14px}
+  .rp-note{font-style:italic;color:var(--deep);background:var(--pale);border-left:4px solid var(--lilac);padding:14px 18px;border-radius:0 10px 10px 0;margin:26px 0 6px}
+  .steps-in{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 8px}
+  @media (max-width:760px){.steps-in{grid-template-columns:1fr}}
+  .step-in{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .step-in .n{font-family:"Shippori Mincho",serif;font-size:1.6rem;color:var(--lilac);font-weight:800}
+  .step-in h3{font-size:1.05rem;margin:2px 0 6px}
+  .step-in p{font-size:.94rem;color:var(--muted);margin:0}
+  .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+  .kit-item{display:flex;gap:14px;align-items:flex-start;border:1px dashed var(--wisteria);border-radius:12px;padding:16px;background:#fff}
+  .kit-item svg{flex:0 0 46px;height:46px}
+  .kit-item h3{font-size:1.02rem;margin-bottom:4px}
+  .kit-item p{font-size:.92rem;color:var(--muted);margin:0}
+
+  /* FLOW */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:22px 0 4px;counter-reset:f}
+  @media (max-width:900px){.flow{grid-template-columns:1fr;gap:10px}}
+  .flow-step{position:relative;padding:18px 14px 16px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 8px}
+  @media (max-width:900px){.flow-step{margin:0;text-align:left;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center}}
+  .flow-step:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--lilac);font-size:1.2rem;font-weight:700;z-index:1}
+  @media (max-width:900px){.flow-step:not(:last-child)::after{content:"↓";right:auto;left:26px;top:auto;bottom:-20px;transform:none}}
+  .flow-step .ico{font-size:1.7rem;display:block;margin-bottom:6px}
+  @media (max-width:900px){.flow-step .ico{grid-row:span 2;margin:0;text-align:center}}
+  .flow-step h3{font-size:.98rem;margin-bottom:4px}
+  .flow-step p{font-size:.85rem;color:var(--muted);margin:0}
+  .flow-step.terrain{background:var(--fieldbg);border-color:var(--fieldline)}
+  .flow-step.domaine{background:var(--pale);border-color:var(--wisteria)}
+  .flow-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:14px}
+  .flow-legend span{display:inline-flex;align-items:center;gap:6px}
+  .sq{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .sq.t{background:var(--fieldbg);border:1px solid var(--fieldline)}.sq.d{background:var(--pale);border:1px solid var(--wisteria)}
+
+  /* MENU */
+  .menu{margin:56px 0 18px}
+  .menu h2{font-size:1.6rem;text-align:center;margin-bottom:6px}
+  .menu .hint{text-align:center;color:var(--muted);margin-bottom:24px}
+  .legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;font-size:.88rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .dot.g{background:var(--green)}.dot.o{background:var(--orange)}.dot.r{background:var(--red)}.dot.l{background:var(--lilac)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+  .card-link{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
+  .card-link::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--lilac))}
+  .card-link:hover,.card-link:focus-visible{transform:translateY(-3px);border-color:var(--wisteria);outline:none}
+  .card-link .ico{font-size:1.5rem;line-height:1}
+  .card-link strong{font-family:"Shippori Mincho",serif;color:var(--deep);font-size:1.08rem}
+  .card-link small{color:var(--muted);font-size:.84rem}
+  .g{--c:var(--green)}.o{--c:var(--orange)}.r{--c:var(--red)}.l{--c:var(--lilac)}
+
+  /* SIDEBAR */
+  .sidebar{position:sticky;top:24px;padding-top:40px}
+  .sidebar p{font-family:"Shippori Mincho",serif;color:var(--deep);font-weight:700;margin-bottom:10px}
+  .sidebar a{display:block;text-decoration:none;color:var(--muted);font-size:.93rem;padding:6px 12px;border-left:2px solid var(--line);transition:all .15s}
+  .sidebar a:hover{color:var(--deep)}
+  .sidebar a.active{color:var(--deep);border-left-color:var(--lilac);background:var(--pale);font-weight:700}
+  .sidebar .grp{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac);margin:14px 0 4px 14px;font-weight:700}
+
+  /* SECTIONS */
+  .soin{scroll-margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px clamp(20px,4vw,44px);margin:40px 0;position:relative}
+  .soin-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:8px}
+  .soin-head .num{font-family:"Shippori Mincho",serif;font-weight:800;font-size:2.3rem;color:var(--wisteria);line-height:1}
+  .soin-head h2{font-size:clamp(1.45rem,3vw,1.85rem);flex:1;min-width:200px}
+  .badge{font-size:.78rem;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:999px;color:#fff;background:var(--c)}
+  .lead{color:var(--muted);margin:6px 0 22px}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+  @media (max-width:700px){.info{grid-template-columns:1fr}}
+  .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .box h3{font-size:1rem;margin-bottom:8px}
+  .box ul{padding-left:18px}
+  .box li{margin:3px 0;font-size:.95rem}
+
+  .phase{border-radius:14px;padding:22px clamp(16px,3vw,26px) 20px;margin-top:18px}
+  .phase.terrain{background:var(--fieldbg);border:1px solid var(--fieldline)}
+  .phase.domaine{background:var(--pale);border:1px solid var(--wisteria)}
+  .phase-title{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .phase-title span{font-size:1.3rem}
+  .phase-title h3{font-size:1.15rem}
+  .phase.terrain .phase-title h3{color:var(--field)}
+  .phase-title small{margin-left:auto;font-size:.8rem;color:var(--muted)}
+  @media (max-width:560px){.phase-title small{display:none}}
+
+  .etapes{list-style:none;counter-reset:e;display:grid;gap:14px}
+  .etapes li{counter-increment:e;display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start}
+  .etapes li::before{content:counter(e);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--deep);color:#fff;font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.1rem}
+  .phase.terrain .etapes li::before{background:var(--field)}
+  .etapes li.souffle::before{content:"息";background:linear-gradient(135deg,#6b4b93,#b8a1d9)}
+  .etapes h3{font-size:1.06rem;margin:8px 0 4px}
+  .etapes p{font-size:.96rem}
+
+  .ne-pas{margin-top:20px;border:1px solid #ecc9d0;background:#fbf1f3;border-radius:12px;padding:16px 18px}
+  .ne-pas h3{color:var(--red);font-size:1rem;margin-bottom:8px}
+  .ne-pas ul{padding-left:18px}
+  .ne-pas li{font-size:.95rem;margin:3px 0}
+
+  .decision{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  @media (max-width:700px){.decision{grid-template-columns:1fr}}
+  .dec{border-radius:12px;padding:18px;border:1px solid var(--line);background:#fff;border-top:5px solid var(--c)}
+  .dec h3{font-size:1.05rem;margin-bottom:8px}
+  .dec ul{padding-left:18px}.dec li{font-size:.94rem;margin:3px 0}
+  .dec .then{margin-top:10px;font-weight:700;color:var(--deep);font-size:.94rem}
+
+  .breath{display:flex;gap:20px;align-items:flex-start;background:linear-gradient(135deg,#4a2f68,#7a5ca6);color:#fff;border-radius:14px;padding:24px;margin:6px 0 18px}
+  .breath .kanji{font-family:"Shippori Mincho",serif;font-size:3rem;line-height:1;opacity:.9}
+  .breath p{color:#f3ecfa}
+  .breath q{font-style:italic}
+
+  .poison-call{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--fieldline);border-radius:12px;padding:18px}
+  .poison-call svg{flex:0 0 56px}
+
+  footer{text-align:center;color:var(--muted);padding:40px 24px 60px;font-size:.9rem}
+  footer .credit{margin-top:8px;font-family:"Shippori Mincho",serif;font-size:1rem;color:var(--deep)}
+  footer .bf{width:30px;opacity:.6;margin-bottom:6px}
+  .totop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;background:var(--deep);color:#fff;font-size:1.3rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(10px);transition:all .2s}
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+  .totop:focus-visible{outline:3px solid var(--wisteria);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bfly" viewBox="0 0 64 48">
+      <path d="M32 24 C26 6 8 -2 3 8 C-1 16 10 24 30 25 Z" fill="currentColor" opacity=".9"/>
+      <path d="M32 24 C38 6 56 -2 61 8 C65 16 54 24 34 25 Z" fill="currentColor" opacity=".9"/>
+      <path d="M31 26 C20 28 10 36 14 43 C18 48 28 40 31 30 Z" fill="currentColor" opacity=".7"/>
+      <path d="M33 26 C44 28 54 36 50 43 C46 48 36 40 33 30 Z" fill="currentColor" opacity=".7"/>
+      <rect x="31" y="14" width="2" height="22" rx="1" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <svg class="wisteria left" viewBox="0 0 200 260" aria-hidden="true"><g fill="#e2d4f5">
+    <path d="M0 4 Q100 0 200 8" stroke="#cbb6ea" stroke-width="3" fill="none"/>
+    <circle cx="40" cy="30" r="8"/><circle cx="34" cy="48" r="7"/><circle cx="44" cy="62" r="7"/><circle cx="37" cy="78" r="6"/><circle cx="43" cy="92" r="5"/><circle cx="39" cy="105" r="4"/><circle cx="41" cy="116" r="3"/>
+    <circle cx="100" cy="26" r="9"/><circle cx="92" cy="46" r="8"/><circle cx="104" cy="64" r="8"/><circle cx="95" cy="82" r="7"/><circle cx="103" cy="99" r="6"/><circle cx="97" cy="115" r="5"/><circle cx="101" cy="129" r="4"/><circle cx="99" cy="141" r="3"/>
+    <circle cx="160" cy="30" r="7"/><circle cx="154" cy="46" r="6"/><circle cx="162" cy="60" r="6"/><circle cx="156" cy="74" r="5"/><circle cx="160" cy="86" r="4"/>
+  </g></svg>
+  <svg class="wisteria right" viewBox="0 0 200 260" aria-hidden="true"><g fill="#e2d4f5">
+    <path d="M0 4 Q100 0 200 8" stroke="#cbb6ea" stroke-width="3" fill="none"/>
+    <circle cx="50" cy="28" r="8"/><circle cx="44" cy="46" r="7"/><circle cx="53" cy="62" r="7"/><circle cx="46" cy="78" r="6"/><circle cx="51" cy="92" r="5"/><circle cx="48" cy="104" r="3.5"/>
+    <circle cx="120" cy="26" r="9"/><circle cx="113" cy="46" r="8"/><circle cx="123" cy="65" r="7"/><circle cx="115" cy="83" r="6"/><circle cx="121" cy="99" r="5"/><circle cx="117" cy="113" r="4"/>
+  </g></svg>
+  <svg class="butterfly b1" style="color:#f1e8fb"><use href="#bfly"/></svg>
+  <svg class="butterfly b2" style="color:#d9c6f2"><use href="#bfly"/></svg>
+  <svg class="butterfly b3" style="color:#ffffff"><use href="#bfly"/></svg>
+
+  <p class="kicker">Brigade des pourfendeurs · Branche médicale</p>
+  <h1>Manuel de soins<br>du Domaine Papillon</h1>
+  <p class="sub">Évaluer, stabiliser, ramener, ausculter, soigner. Les démarches de soin à l'usage de toute la brigade.</p>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= INTRO ================= -->
+  <section class="intro" id="intro">
+    <h2>Avant toute intervention</h2>
+    <p>Ce manuel rassemble les démarches de soin à appliquer lors des missions et après les combats contre les démons. Il s'adresse à toute la brigade.</p>
+
+    <div class="steps-in">
+      <div class="step-in"><div class="n">一</div><h3>Se présenter au Domaine Papillon</h3><p>La prise de service se fait au Domaine Papillon. Aucun soin n'est prodigué hors service.</p></div>
+      <div class="step-in"><div class="n">二</div><h3>Revêtir sa tenue</h3><p>Récupérer sa tenue de furtif ou de furtive. C'est elle qui indique que l'on est en service.</p></div>
+      <div class="step-in"><div class="n">三</div><h3>Vérifier son matériel</h3><p>Contrôler que les bandages et les seringues de la tenue sont complets avant de partir.</p></div>
+    </div>
+
+    <div class="kit">
+      <div class="kit-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="20" rx="10" fill="#e9def3" stroke="#8a6bb3" stroke-width="2"/><path d="M16 14v20M24 14v20M32 14v20" stroke="#b8a1d9" stroke-width="2"/></svg>
+        <div><h3>Bandages</h3><p>Pour les bandages d'appoint, la compression d'une plaie, le maintien d'une attelle ou un garrot.</p></div>
+      </div>
+      <div class="kit-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 24 24)"><rect x="16" y="10" width="16" height="24" rx="3" fill="#e9def3" stroke="#8a6bb3" stroke-width="2"/><path d="M20 10V6h8v4M24 34v9" stroke="#8a6bb3" stroke-width="2"/><path d="M16 18h8M16 24h8" stroke="#b8a1d9" stroke-width="2"/></g></svg>
+        <div><h3>Seringues</h3><p>Pour les soins d'appoint sur le terrain, dont les antidotes préparés par la branche médicale.</p></div>
+      </div>
+    </div>
+
+    <h2 class="sec">Le principe d'intervention</h2>
+    <p>Sur le terrain, on ne soigne pas : on stabilise. Les vrais soins se font au Domaine Papillon.</p>
+    <div class="flow">
+      <div class="flow-step terrain"><span class="ico">👁️</span><h3>1. Évaluer</h3><p>L'état du blessé et la gravité de ses blessures</p></div>
+      <div class="flow-step terrain"><span class="ico">🎗️</span><h3>2. Stabiliser</h3><p>Si c'est grave : garrot, bandage d'appoint ou seringue</p></div>
+      <div class="flow-step terrain"><span class="ico">🌬️</span><h3>3. Faire respirer</h3><p>Lui dire d'utiliser le Souffle de concentration intégral</p></div>
+      <div class="flow-step domaine"><span class="ico">🏯</span><h3>4. Ramener puis ausculter</h3><p>Au Domaine Papillon, examen complet à l'arrivée</p></div>
+      <div class="flow-step domaine"><span class="ico">🦋</span><h3>5. Soigner</h3><p>Les soins complets selon le type de blessure</p></div>
+    </div>
+    <div class="flow-legend"><span><i class="sq t"></i>Sur le terrain</span><span><i class="sq d"></i>Au Domaine Papillon</span></div>
+
+    <p class="rp-note">Chaque étape de soin décrite dans ce manuel doit être jouée avec un /me décrivant le geste, suivi d'un /roll pour en déterminer la réussite.</p>
+  </section>
+
+  <!-- ================= MENU ================= -->
+  <nav class="menu" aria-label="Types de blessures">
+    <h2>Choisir la démarche</h2>
+    <p class="hint">Cliquez sur une carte pour accéder directement à la section.</p>
+    <div class="legend">
+      <span><i class="dot g"></i>Légère</span><span><i class="dot o"></i>Modérée</span><span><i class="dot r"></i>Grave</span><span><i class="dot l"></i>Procédure</span>
+    </div>
+    <div class="cards">
+      <a class="card-link l" href="#evaluer"><span class="ico">👁️</span><strong>Évaluer le blessé</strong><small>Toujours en premier</small></a>
+      <a class="card-link l" href="#souffle"><span class="ico">🌬️</span><strong>Souffle de concentration</strong><small>Stabiliser le blessé</small></a>
+      <a class="card-link l" href="#ausculter"><span class="ico">🏯</span><strong>Ramener et ausculter</strong><small>Arrivée au Domaine</small></a>
+      <a class="card-link g" href="#superficielles"><span class="ico">🩹</span><strong>Plaies superficielles</strong><small>Écorchures, coupures</small></a>
+      <a class="card-link r" href="#profondes"><span class="ico">🩸</span><strong>Plaies profondes</strong><small>Entailles, hémorragies</small></a>
+      <a class="card-link r" href="#garrot"><span class="ico">🎗️</span><strong>Garrot d'appoint</strong><small>Saignement d'un membre</small></a>
+      <a class="card-link o" href="#bras"><span class="ico">💪</span><strong>Bras cassé</strong><small>Attelle, écharpe, plâtre</small></a>
+      <a class="card-link r" href="#jambe"><span class="ico">🦵</span><strong>Jambe cassée</strong><small>Immobilisation, brancard</small></a>
+      <a class="card-link r" href="#poison"><span class="ico">🧪</span><strong>Empoisonnement</strong><small>Antidotes de la médicale</small></a>
+      <a class="card-link o" href="#brulures"><span class="ico">🔥</span><strong>Brûlures</strong><small>Refroidir, protéger</small></a>
+      <a class="card-link r" href="#tete"><span class="ico">🧠</span><strong>Coup à la tête</strong><small>Commotion, perte de conscience</small></a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Sommaire">
+      <p>Sommaire</p>
+      <a href="#intro">Avant toute intervention</a>
+      <div class="grp">Procédure</div>
+      <a href="#evaluer">Évaluer le blessé</a>
+      <a href="#souffle">Souffle de concentration</a>
+      <a href="#ausculter">Ramener et ausculter</a>
+      <div class="grp">Blessures</div>
+      <a href="#superficielles">Plaies superficielles</a>
+      <a href="#profondes">Plaies profondes</a>
+      <a href="#garrot">Garrot d'appoint</a>
+      <a href="#bras">Bras cassé</a>
+      <a href="#jambe">Jambe cassée</a>
+      <a href="#poison">Empoisonnement</a>
+      <a href="#brulures">Brûlures</a>
+      <a href="#tete">Coup à la tête</a>
+    </aside>
+
+    <div class="content">
+
+      <!-- ===== EVALUER ===== -->
+      <section class="soin l" id="evaluer">
+        <div class="soin-head"><span class="num">01</span><h2>Évaluer l'état du blessé</h2><span class="badge">Toujours en premier</span></div>
+        <p class="lead">C'est l'évaluation qui décide de la suite : soigner sur place ou stabiliser et ramener au Domaine Papillon.</p>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3><small>Bilan rapide</small></div>
+          <ol class="etapes">
+            <li><div><h3>Sécuriser et vérifier la conscience</h3><p>S'assurer qu'aucun démon n'est encore actif à proximité, puis s'agenouiller près du blessé. L'appeler, lui demander de serrer la main. Regarder sa poitrine se soulever et sentir son souffle pendant une dizaine de secondes. S'il respire mais ne répond pas, le tourner sur le côté pour qu'il ne s'étouffe pas.</p></div></li>
+            <li><div><h3>Chercher les blessures et juger la gravité</h3><p>Parcourir le corps de la tête aux pieds en cherchant le sang, les déformations, les brûlures, les traces de poison (plaie noircie, veines qui foncent). Lui demander ce qui l'a frappé et où il a mal. Repérer s'il est pâle, en sueur, froid : ce sont les signes d'un état qui se dégrade.</p></div></li>
+          </ol>
+        </div>
+        <div class="decision">
+          <div class="dec g">
+            <h3>Blessure légère</h3>
+            <ul><li>Saignement faible qui s'arrête seul</li><li>Blessé conscient, lucide, qui marche</li><li>Douleur supportable</li></ul>
+            <p class="then">→ Soin sur place, retour au Domaine Papillon après la mission.</p>
+          </div>
+          <div class="dec r">
+            <h3>Blessure grave</h3>
+            <ul><li>Saignement abondant ou qui ne s'arrête pas</li><li>Fracture, empoisonnement, brûlure étendue</li><li>Perte de connaissance, confusion</li></ul>
+            <p class="then">→ Garrot, bandage d'appoint ou seringue, Souffle de concentration intégral, puis retour immédiat au Domaine Papillon.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SOUFFLE ===== -->
+      <section class="soin l" id="souffle">
+        <div class="soin-head"><span class="num">02</span><h2>Souffle de concentration intégral</h2><span class="badge">Stabilisation</span></div>
+        <p class="lead">Dès qu'un blessé grave est stabilisé, on lui demande de se concentrer et d'utiliser le Souffle de concentration intégral. Bien maîtrisé, il ralentit le saignement, freine la progression d'un poison et réduit les dommages corporels jusqu'à l'arrivée au Domaine Papillon.</p>
+        <div class="breath">
+          <span class="kanji">息</span>
+          <div>
+            <p><q>Regarde-moi. Concentre-toi sur ta respiration. Utilise ton Souffle de concentration intégral, inspire profondément, garde le contrôle. Ralentis le sang, on te ramène au Domaine.</q></p>
+          </div>
+        </div>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3></div>
+          <ol class="etapes">
+            <li class="souffle"><div><h3>Guider la respiration du blessé</h3><p>Se placer face à lui, capter son regard et lui parler calmement. Lui demander de se concentrer et d'utiliser son Souffle de concentration intégral : inspirations lentes et profondes par le ventre, en dirigeant sa concentration vers la blessure. Rester avec lui et le relancer s'il décroche, pendant toute l'évacuation.</p></div></li>
+          </ol>
+        </div>
+        <div class="ne-pas"><h3>À ne surtout pas faire</h3><ul>
+          <li>Paniquer devant le blessé : il se calquera sur votre état.</li>
+          <li>Croire que le souffle remplace le garrot, le bandage ou l'antidote : il les complète.</li>
+        </ul></div>
+      </section>
+
+      <!-- ===== AUSCULTER ===== -->
+      <section class="soin l" id="ausculter">
+        <div class="soin-head"><span class="num">03</span><h2>Ramener et ausculter au Domaine Papillon</h2><span class="badge">Procédure</span></div>
+        <p class="lead">Une fois au Domaine Papillon, aucun soin n'est commencé avant d'avoir ausculté le blessé.</p>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Le retour</h3></div>
+          <ol class="etapes">
+            <li><div><h3>Ramener le blessé</h3><p>Un blessé qui marche est accompagné, soutenu sous l'épaule. Une jambe cassée, un coup à la tête ou une grosse perte de sang imposent le brancard (deux perches et une couverture) ou le portage dans le dos. Si possible, envoyer un corbeau prévenir le Domaine Papillon avant l'arrivée.</p></div></li>
+          </ol>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3><small>Auscultation</small></div>
+          <ol class="etapes">
+            <li><div><h3>Installer et recueillir les informations</h3><p>Allonger le blessé sur un lit propre. Celui qui l'a ramené transmet : ce qui s'est passé, les blessures trouvées, l'heure de pose du garrot, l'antidote injecté et à quelle heure, s'il a perdu connaissance.</p></div></li>
+            <li><div><h3>Ausculter</h3><p>Prendre le pouls au poignet et compter les battements, compter les respirations, écouter le cœur et les poumons l'oreille contre la poitrine (ou au stéthoscope). Toucher la peau pour sa chaleur, regarder sa couleur, vérifier les pupilles à la lumière. Défaire les bandages d'appoint un à un pour examiner chaque blessure, sauf le garrot qui se retire selon sa procédure.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== SUPERFICIELLES ===== -->
+      <section class="soin g" id="superficielles">
+        <div class="soin-head"><span class="num">04</span><h2>Plaies superficielles</h2><span class="badge">Gravité légère</span></div>
+        <p class="lead">Écorchures, petites coupures, éraflures. Elles peuvent être soignées sur place.</p>
+        <div class="info">
+          <div class="box"><h3>Signes à reconnaître</h3><ul><li>Saignement faible qui s'arrête seul</li><li>Plaie peu profonde, bords nets ou râpés</li></ul></div>
+          <div class="box"><h3>Matériel</h3><ul><li>Eau propre (gourde)</li><li>Bandage de la tenue</li></ul></div>
+        </div>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3></div>
+          <ol class="etapes">
+            <li><div><h3>Nettoyer et bander</h3><p>Rincer abondamment à l'eau propre, du centre de la plaie vers l'extérieur, pour retirer terre et débris. Couvrir d'un pli de bandage propre et l'enrouler sans trop serrer : un doigt doit pouvoir passer dessous.</p></div></li>
+          </ol>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3><small>Après la mission</small></div>
+          <ol class="etapes">
+            <li><div><h3>Ausculter la plaie</h3><p>Retirer le bandage, vérifier qu'il ne reste aucun débris et chercher les signes d'infection : rougeur qui s'étend, chaleur, gonflement, pus.</p></div></li>
+            <li><div><h3>Désinfecter et refaire le pansement</h3><p>Désinfecter à l'alcool ou à l'antiseptique avec une compresse propre, laisser sécher, puis poser un pansement neuf. Le changer chaque jour jusqu'à cicatrisation.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== PROFONDES ===== -->
+      <section class="soin r" id="profondes">
+        <div class="soin-head"><span class="num">05</span><h2>Plaies profondes</h2><span class="badge">Gravité élevée</span></div>
+        <p class="lead">Entailles de lame, coups de griffes, perforations. Le danger principal est la perte de sang.</p>
+        <div class="info">
+          <div class="box"><h3>Signes à reconnaître</h3><ul><li>Sang qui coule en continu ou jaillit par saccades</li><li>Plaie large, béante, muscle visible</li><li>Blessé pâle, en sueur, qui a froid ou soif</li></ul></div>
+          <div class="box"><h3>Matériel</h3><ul><li>Bandages de la tenue (plusieurs)</li><li>Au Domaine : aiguille, fil de soie, alcool</li></ul></div>
+        </div>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3><small>Stabiliser</small></div>
+          <ol class="etapes">
+            <li><div><h3>Bandage d'appoint compressif</h3><p>Allonger le blessé. Plaquer un tampon de bandage sur la plaie et appuyer fort, puis enrouler le bandage serré par-dessus pour maintenir la pression. Si le sang traverse, ajouter une couche sans retirer la première. Laisser en place tout objet planté et comprimer autour. Si c'est un membre et que ça saigne toujours : garrot.</p></div></li>
+            <li class="souffle"><div><h3>Souffle de concentration intégral</h3><p>Lui demander de se concentrer et de respirer avec le Souffle de concentration intégral pour ralentir le saignement, puis le ramener au Domaine Papillon.</p></div></li>
+          </ol>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3><small>Soins complets</small></div>
+          <ol class="etapes">
+            <li><div><h3>Ausculter la plaie</h3><p>Prendre le pouls et juger de la perte de sang. Retirer le bandage d'appoint doucement, mesurer la profondeur et la longueur de la plaie, vérifier que rien ne reste à l'intérieur et que les doigts ou orteils bougent encore.</p></div></li>
+            <li><div><h3>Nettoyer et recoudre</h3><p>Rincer la plaie en profondeur, désinfecter les bords à l'alcool. Recoudre à l'aiguille et au fil de soie, points séparés espacés d'environ un demi-centimètre, en rapprochant les bords sans les serrer.</p></div></li>
+            <li><div><h3>Pansement et repos</h3><p>Poser un pansement propre, faire boire le blessé et le garder alité au chaud. Surveiller la fièvre et la plaie chaque jour ; les fils se retirent après une dizaine de jours.</p></div></li>
+          </ol>
+        </div>
+        <div class="ne-pas"><h3>À ne surtout pas faire</h3><ul>
+          <li>Retirer un objet planté sur le terrain : il bouche parfois le saignement.</li>
+          <li>Soulever le tampon imbibé pour « regarder » la plaie.</li>
+        </ul></div>
+      </section>
+
+      <!-- ===== GARROT ===== -->
+      <section class="soin r" id="garrot">
+        <div class="soin-head"><span class="num">06</span><h2>Garrot d'appoint</h2><span class="badge">Dernier recours</span></div>
+        <p class="lead">Uniquement pour un bras ou une jambe qui saigne abondamment malgré la compression, ou un membre arraché.</p>
+        <div class="info">
+          <div class="box"><h3>Signes à reconnaître</h3><ul><li>Hémorragie d'un membre qui ne s'arrête pas</li><li>Membre sectionné ou déchiqueté</li></ul></div>
+          <div class="box"><h3>Matériel</h3><ul><li>Bandage large (au moins trois doigts)</li><li>Bâton solide ou fourreau pour le tourniquet</li></ul></div>
+        </div>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3><small>Stabiliser</small></div>
+          <ol class="etapes">
+            <li><div><h3>Poser et serrer le garrot</h3><p>Enrouler le bandage large deux fois autour du membre, une main au-dessus de la plaie, jamais sur le coude ou le genou. Nouer, poser le bâton sur le nœud, renouer par-dessus, puis tourner jusqu'à l'arrêt complet du saignement. Bloquer le bâton avec le reste du bandage.</p></div></li>
+            <li class="souffle"><div><h3>Noter l'heure et faire respirer</h3><p>Noter l'heure de pose sur le front du blessé. Lui demander de se concentrer sur le Souffle de concentration intégral pour limiter les dommages au membre, et le ramener sans attendre : au-delà de deux heures, le membre est en danger.</p></div></li>
+          </ol>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3><small>Soins complets</small></div>
+          <ol class="etapes">
+            <li><div><h3>Ausculter avant de toucher au garrot</h3><p>Lire l'heure de pose, regarder la couleur et la température du membre sous le garrot, préparer de quoi comprimer la plaie avant tout desserrage.</p></div></li>
+            <li><div><h3>Desserrer et traiter la plaie</h3><p>Desserrer le tourniquet lentement en comprimant la plaie. Si le saignement reprend fort, ligaturer le vaisseau au fil de soie, puis nettoyer et recoudre comme une plaie profonde. Surveiller ensuite la couleur et la sensibilité du membre.</p></div></li>
+          </ol>
+        </div>
+        <div class="ne-pas"><h3>À ne surtout pas faire</h3><ul>
+          <li>Utiliser une ficelle ou un lien fin.</li>
+          <li>Poser un garrot sur le cou, le torse ou le ventre.</li>
+          <li>Desserrer le garrot sur le terrain.</li>
+        </ul></div>
+      </section>
+
+      <!-- ===== BRAS ===== -->
+      <section class="soin o" id="bras">
+        <div class="soin-head"><span class="num">07</span><h2>Bras cassé</h2><span class="badge">Gravité modérée</span></div>
+        <p class="lead">Fracture de l'avant-bras, du bras ou du poignet après un coup, une chute ou une projection.</p>
+        <div class="info">
+          <div class="box"><h3>Signes à reconnaître</h3><ul><li>Douleur vive, bras impossible à bouger</li><li>Gonflement, bleu, déformation</li><li>Os qui perce la peau (fracture ouverte)</li></ul></div>
+          <div class="box"><h3>Matériel</h3><ul><li>Bandages et attelle de fortune (planchette, fourreau, bambou)</li><li>Au Domaine : bandes plâtrées ou attelle de bois</li></ul></div>
+        </div>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3><small>Stabiliser</small></div>
+          <ol class="etapes">
+            <li><div><h3>Attelle d'appoint et écharpe</h3><p>Laisser le bras dans la position où le blessé le tient. Poser l'attelle rembourrée le long du bras pour bloquer l'articulation au-dessus et au-dessous de la fracture, la fixer avec les bandages sans serrer sur la cassure, puis soutenir le bras plié dans une écharpe nouée derrière la nuque. Retirer bagues et bracelets. Fracture ouverte : couvrir la plaie d'un tissu propre avant.</p></div></li>
+            <li class="souffle"><div><h3>Souffle de concentration intégral</h3><p>Lui demander de se concentrer sur sa respiration pour maîtriser la douleur, puis le raccompagner au Domaine Papillon.</p></div></li>
+          </ol>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3><small>Soins complets</small></div>
+          <ol class="etapes">
+            <li><div><h3>Ausculter le bras</h3><p>Palper doucement le long de l'os pour localiser la fracture, comparer avec l'autre bras, vérifier le pouls au poignet, la chaleur et la sensibilité des doigts.</p></div></li>
+            <li><div><h3>Réduire et plâtrer</h3><p>Un soignant tient le coude, un autre tire lentement et fermement sur le poignet dans l'axe du bras pour remettre l'os en place. Envelopper ensuite le bras de coton puis de bandes plâtrées humides, du coude au poignet (ou de l'épaule au poignet si l'os du bras est touché). Le plâtre reste six semaines environ.</p></div></li>
+          </ol>
+        </div>
+        <div class="ne-pas"><h3>À ne surtout pas faire</h3><ul>
+          <li>Tenter de remettre l'os en place sur le terrain.</li>
+          <li>Plâtrer sans avoir vérifié la circulation dans la main.</li>
+        </ul></div>
+      </section>
+
+      <!-- ===== JAMBE ===== -->
+      <section class="soin r" id="jambe">
+        <div class="soin-head"><span class="num">08</span><h2>Jambe cassée</h2><span class="badge">Gravité élevée</span></div>
+        <p class="lead">Fracture de la cuisse, du tibia ou de la cheville. Une fracture de la cuisse peut faire perdre beaucoup de sang à l'intérieur.</p>
+        <div class="info">
+          <div class="box"><h3>Signes à reconnaître</h3><ul><li>Impossible de poser le pied</li><li>Jambe tordue, raccourcie, pied tourné vers l'extérieur</li><li>Gonflement important, douleur intense</li></ul></div>
+          <div class="box"><h3>Matériel</h3><ul><li>Bandages et deux attelles longues (branches, lances, fourreaux)</li><li>Brancard de fortune</li></ul></div>
+        </div>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3><small>Stabiliser</small></div>
+          <ol class="etapes">
+            <li><div><h3>Attelles d'appoint</h3><p>Ne pas déplacer le blessé. Placer une attelle de chaque côté de la jambe, de la hanche jusqu'au-delà du pied, rembourrer genou et cheville avec du tissu, et attacher avec les bandages au-dessus et au-dessous de la fracture, jamais dessus. À défaut d'attelle, attacher la jambe blessée à la jambe valide.</p></div></li>
+            <li class="souffle"><div><h3>Souffle de concentration intégral</h3><p>Lui demander de se concentrer et d'utiliser son souffle pour limiter le saignement interne et supporter la douleur. Le transporter uniquement sur brancard, à plusieurs, jusqu'au Domaine Papillon.</p></div></li>
+          </ol>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3><small>Soins complets</small></div>
+          <ol class="etapes">
+            <li><div><h3>Ausculter la jambe</h3><p>Comparer la longueur des deux jambes, palper pour situer la fracture, prendre le pouls derrière la cheville, vérifier que le blessé sent et bouge ses orteils. Surveiller la pâleur et le pouls rapide, signes d'un saignement interne.</p></div></li>
+            <li><div><h3>Réduire et immobiliser</h3><p>Tirer lentement et fermement sur la cheville dans l'axe de la jambe pendant qu'un second soignant maintient le bassin. Immobiliser par une attelle de bois rembourrée ou un plâtre, de la cuisse au pied pour le tibia, avec traction maintenue pour la cuisse. Repos au lit de plusieurs semaines.</p></div></li>
+          </ol>
+        </div>
+        <div class="ne-pas"><h3>À ne surtout pas faire</h3><ul>
+          <li>Faire marcher le blessé, même en le soutenant.</li>
+          <li>Redresser une jambe tordue sur le terrain.</li>
+        </ul></div>
+      </section>
+
+      <!-- ===== POISON ===== -->
+      <section class="soin r" id="poison">
+        <div class="soin-head"><span class="num">09</span><h2>Empoisonnement</h2><span class="badge">Gravité élevée</span></div>
+        <p class="lead">Poison de démon, arme empoisonnée ou substance ingérée.</p>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3><small>Stabiliser</small></div>
+          <div class="poison-call">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)"><rect x="22" y="12" width="20" height="32" rx="4" fill="#e9def3" stroke="#452c62" stroke-width="2.5"/><rect x="24" y="26" width="16" height="16" rx="2" fill="#b8a1d9"/><path d="M27 12V6h10v6M32 44v14" stroke="#452c62" stroke-width="2.5"/></g></svg>
+            <p>Utiliser les <b>antidotes de la branche médicale</b>, présents dans les seringues de la tenue. Demander ensuite au blessé d'utiliser le Souffle de concentration intégral et le ramener immédiatement au Domaine Papillon.</p>
+          </div>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3></div>
+          <div class="poison-call" style="border-color:var(--wisteria)">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bfly" style="color:#8a6bb3"/></svg>
+            <p>Ausculter le blessé, puis poursuivre le traitement avec les <b>antidotes de la branche médicale</b>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BRULURES ===== -->
+      <section class="soin o" id="brulures">
+        <div class="soin-head"><span class="num">10</span><h2>Brûlures</h2><span class="badge">Modérée à grave</span></div>
+        <p class="lead">Flammes, braises, eau bouillante ou attaque de démon utilisant le feu.</p>
+        <div class="info">
+          <div class="box"><h3>Signes à reconnaître</h3><ul><li>Rougeur et douleur : légère</li><li>Cloques : plus profonde</li><li>Peau blanche, noire ou cartonnée : grave</li></ul></div>
+          <div class="box"><h3>Matériel</h3><ul><li>Eau fraîche (gourde, rivière, puits)</li><li>Bandage propre humidifié</li></ul></div>
+        </div>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3><small>Stabiliser</small></div>
+          <ol class="etapes">
+            <li><div><h3>Refroidir et bandage d'appoint</h3><p>Éteindre les vêtements en feu, retirer ce qui n'adhère pas à la peau, ainsi que bagues et bracelets. Arroser à l'eau fraîche, pas glacée, pendant au moins un quart d'heure, puis couvrir d'un bandage propre et humide posé sans serrer.</p></div></li>
+            <li class="souffle"><div><h3>Souffle de concentration intégral</h3><p>Si la brûlure est grave ou étendue, lui demander de se concentrer sur son souffle, le couvrir pour qu'il ne prenne pas froid et le ramener au Domaine Papillon.</p></div></li>
+          </ol>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3><small>Soins complets</small></div>
+          <ol class="etapes">
+            <li><div><h3>Ausculter la brûlure</h3><p>Estimer la surface brûlée (la paume du blessé vaut environ un centième de son corps), sa profondeur, et vérifier qu'il respire sans gêne s'il a inhalé de la fumée.</p></div></li>
+            <li><div><h3>Nettoyer, panser, hydrater</h3><p>Nettoyer doucement à l'eau bouillie refroidie, sans percer les cloques. Couvrir de compresses propres graissées pour qu'elles n'adhèrent pas, à changer chaque jour. Faire boire le blessé régulièrement : une grande brûlure lui fait perdre beaucoup d'eau.</p></div></li>
+          </ol>
+        </div>
+        <div class="ne-pas"><h3>À ne surtout pas faire</h3><ul>
+          <li>Percer les cloques ou arracher un tissu collé.</li>
+          <li>Mettre de la glace, de l'huile ou de la graisse sur le terrain.</li>
+        </ul></div>
+      </section>
+
+      <!-- ===== TETE ===== -->
+      <section class="soin r" id="tete">
+        <div class="soin-head"><span class="num">11</span><h2>Coup à la tête</h2><span class="badge">Gravité élevée</span></div>
+        <p class="lead">Projection, coup violent, chute. Un blessé qui semble aller bien peut s'aggraver dans les heures qui suivent.</p>
+        <div class="info">
+          <div class="box"><h3>Signes à reconnaître</h3><ul><li>Perte de connaissance, même brève</li><li>Confusion, trous de mémoire</li><li>Vomissements, vision trouble</li><li>Pupilles inégales, sang au nez ou aux oreilles</li></ul></div>
+          <div class="box"><h3>Matériel</h3><ul><li>Bandages</li><li>Tissu roulé pour caler la tête</li></ul></div>
+        </div>
+        <div class="phase terrain">
+          <div class="phase-title"><span>⛰️</span><h3>Sur le terrain</h3><small>Stabiliser</small></div>
+          <ol class="etapes">
+            <li><div><h3>Immobiliser la tête et le cou</h3><p>Ne pas bouger le blessé. Se placer derrière sa tête et la maintenir à deux mains, alignée avec le cou et le dos, puis la caler des deux côtés avec du tissu roulé. Si le crâne saigne, poser un bandage d'appoint en appuyant doucement, sans forcer sur l'os.</p></div></li>
+            <li class="souffle"><div><h3>Souffle de concentration intégral</h3><p>S'il est conscient, lui parler sans arrêt et lui demander de se concentrer sur un souffle calme et régulier. Le ramener sur brancard au Domaine Papillon, tête maintenue.</p></div></li>
+          </ol>
+        </div>
+        <div class="phase domaine">
+          <div class="phase-title"><span>🏯</span><h3>Au Domaine Papillon</h3><small>Soins complets</small></div>
+          <ol class="etapes">
+            <li><div><h3>Ausculter</h3><p>Examiner les pupilles à la lumière, lui poser des questions simples (son nom, la date, ce qui s'est passé), vérifier qu'il serre les deux mains avec la même force. Palper le crâne et la nuque à la recherche d'une bosse ou d'un enfoncement.</p></div></li>
+            <li><div><h3>Repos et surveillance</h3><p>Le garder allongé dans une pièce calme et peu éclairée, tête légèrement relevée. Le réveiller toutes les deux heures la première nuit pour vérifier qu'il reste lucide. Aucun retour en mission tant que maux de tête et vertiges persistent.</p></div></li>
+          </ol>
+        </div>
+        <div class="ne-pas"><h3>À ne surtout pas faire</h3><ul>
+          <li>Secouer le blessé pour le réveiller.</li>
+          <li>Le laisser repartir au combat parce qu'il « se sent bien ».</li>
+        </ul></div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <svg class="bf" style="color:#8a6bb3" viewBox="0 0 64 48"><use href="#bfly"/></svg>
+  <p>Manuel de soins du Domaine Papillon · Branche médicale de la brigade des pourfendeurs</p>
+  <p class="credit">Fait par <b>Nagi Hanatsuki</b></p>
+</footer>
+
+<button class="totop" id="totop" aria-label="Retour en haut">↑</button>
+
+<script>
+  const totop = document.getElementById('totop');
+  window.addEventListener('scroll', () => totop.classList.toggle('show', window.scrollY > 600), { passive: true });
+  totop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+
+  const links = [...document.querySelectorAll('.sidebar a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const l = map.get(e.target.id);
+        if (l) l.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  document.querySelectorAll('#intro, .soin').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
